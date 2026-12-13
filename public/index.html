@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3eddb">
+  <meta name="description" content="Find the sunniest Munich beer gardens with an isometric OpenStreetMap city and moving building shadows.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='17' fill='%23efaa43'/%3E%3Cpath d='M32 2v8M32 54v8M2 32h8M54 32h8M11 11l6 6M47 47l6 6M53 11l-6 6M17 47l-6 6' stroke='%23efaa43' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>Sonnenplatz — Munich in the sun</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="app">
+    <div class="stage" id="stage">
+      <canvas id="city" aria-label="Isometric map of buildings, parks, streets and their sun shadows around the selected beer garden" role="img"></canvas>
+      <div class="grain" aria-hidden="true"></div>
+
+      <header class="brand card">
+        <div class="brand-heading"><div class="mark" aria-hidden="true">✳</div><div><div class="eyebrow">MUNICH · OUTSIDE, PLEASE</div><h1>Sonnenplatz<span class="brand-sun">.</span></h1></div></div>
+        <p>A little place in the sun.</p>
+      </header>
+
+      <div class="sun-card card" aria-live="polite">
+        <div class="eyebrow">THE SUN OVER MUNICH <span class="live-dot"></span></div>
+        <div class="sun-row"><span class="sun-glyph" aria-hidden="true">☀</span><strong id="sun-angle">—°</strong><span class="sun-direction" id="sun-direction">—</span></div>
+        <div class="sun-meta"><span id="sun-status">Calculating daylight…</span><span id="weather">Sky: checking…</span></div>
+      </div>
+
+      <div class="map-caption card"><span class="caption-pin" aria-hidden="true">✺</span><div><span class="eyebrow">EXPLORING</span><strong id="map-title">Munich</strong><span id="map-detail">OpenStreetMap streets & buildings</span></div></div>
+
+      <div class="compass" aria-label="North points toward the upper right"><span>N</span><i></i></div>
+
+      <div class="timeline card">
+        <div class="timeline-top"><div><span class="eyebrow">CHASE THE LIGHT</span><strong id="time-label">—</strong><span class="time-zone">Munich time</span></div><button type="button" class="now-button" id="now">↻ &nbsp; Now</button></div>
+        <input id="time" type="range" min="0" max="1439" step="5" value="720" aria-label="Time of day in Munich">
+        <div class="ticks"><span>06:00</span><span>09:00</span><span>12:00</span><span>15:00</span><span>18:00</span><span>21:00</span></div>
+      </div>
+
+      <div class="map-credit">Drag the time to move the shadows <span>·</span> Building heights are approximate where unmapped</div>
+    </div>
+
+    <aside class="sidebar card" aria-label="Beer garden sunlight estimates">
+      <div class="sidebar-head"><div class="eyebrow">YOUR SUNNY SEAT AWAITS</div><h2>Where's the sun?</h2><p>Six Munich beer gardens, one moving sun. Pick a spot to explore its streets.</p></div>
+      <div class="summary"><div class="summary-icon" aria-hidden="true">☀</div><div><strong id="sunny-count">—</strong><span id="summary-label">gardens in direct sun</span></div><div class="summary-rays" aria-hidden="true">✳</div></div>
+      <div class="list-heading"><span>BEER GARDENS</span><span>LIGHT FORECAST</span></div>
+      <div id="garden-list" class="garden-list" aria-live="polite"><p class="loading">Finding the sun…</p></div>
+      <div class="sidebar-foot"><div class="legend"><span><i class="swatch sun"></i> Direct sun</span><span><i class="swatch shade"></i> Building shade</span></div><p>Geometric sunlight estimate at ground level. Trees, umbrellas, clouds and opening hours aren't included. <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · <span id="data-date"></span></p></div>
+    </aside>
+  </main>
+  <script src="./app.js" defer></script>
+</body>
+</html>
